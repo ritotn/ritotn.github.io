@@ -1,39 +1,32 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Rito Tanaka's personal website.">
 <title>Rito Tanaka</title>
+<link rel="icon" href="data:,">
 
 <style>
-  body { margin: 2rem; max-width: 80ch; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-  b, .server { font-weight: normal; opacity: .5; }
-  .pouches { color: light-dark(#c94a26, #ff7a50); } /* pouches' accent */
+  html { max-width: 34em; margin: auto; padding: 2em 1.25em; font: 120%/1.6 Charter, Georgia, serif; }
+  h1 { font-size: 1em; }
+  footer { font-size: .8em; }
 </style>
 
-<pre>
-<span class="server" aria-hidden="true">
-date:
-server:
-x-served-by:</span>
-<b>x-name:</b> rito tanaka
-<b>x-role:</b> software engineer at microsoft
-<b>x-location:</b> new york city
-<b>x-project:</b> <a class="pouches" href="/pouches">pouches</a>, a packing list app for ios
-<b>link:</b> &lt;<a href="https://www.linkedin.com/in/ritotanaka" rel="me">https://www.linkedin.com/in/ritotanaka</a>&gt;; rel="me"
-</pre>
+<h1>Hi, I'm Rito.</h1>
+
+<p>I'm a software engineer in New York, currently at Microsoft.
+I also make <a href="https://pouches.ritotanaka.com">Pouches</a>, a packing list app for iOS.
+You can reach me at <a href="mailto:rito@ritotanaka.com">rito@ritotanaka.com</a>!</p>
+
+<hr>
+
+<footer><p>This page uses Charter, designed by Matthew Carter in 1987.<span id="served" hidden>
+It reached you from a server near <span id="airport"></span>.</span></p></footer>
 
 <script>
-  // Fill in the real response headers GitHub Pages sends for this page.
-  const nav = performance.getEntriesByType("navigation")[0];
-  const version = { h2: "HTTP/2", h3: "HTTP/3" }[nav.nextHopProtocol] || "HTTP/1.1";
-  const shown = ["date", "server", "x-served-by"];
-
-  fetch(location, { method: "HEAD", cache: "no-store" }).then(res => {
-    const lines = shown.map(name => `${name}: ${res.headers.get(name) ?? ""}`);
-    const status = `${version} ${res.status} ${res.statusText || "OK"}`;
-    document.querySelector(".server").textContent = [status, ...lines].join("\n");
-  }).catch(() => {});
+  // fastly names its servers after airports
+  fetch(location, { method: "HEAD" }).then(res => {
+    const code = res.headers.get("x-served-by")?.match(/[A-Z]{3}$/)?.[0];
+    if (code) { airport.textContent = code; served.hidden = false; }
+  });
 </script>
